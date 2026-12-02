@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Local Translator</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">文</span>
+        <span>Local<span class="brand-light">Translator</span></span>
+      </a>
+      <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Checking Ollama…</span></div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">PRIVATE · LOCAL · OFFLINE</div>
+      <h1>Words without <span>boundaries.</span></h1>
+      <p>Translate text locally with AI. Your text stays on this computer and is not saved by this app.</p>
+    </section>
+
+    <section class="translator-card">
+      <div class="language-bar">
+        <label class="language-select">
+          <span class="sr-only">Source language</span>
+          <select id="sourceLanguage">
+            <option>Auto-detect</option>
+            <option>English</option><option>French</option><option>Arabic</option>
+            <option>Spanish</option><option>German</option><option>Italian</option>
+            <option>Portuguese</option><option>Chinese</option><option>Japanese</option>
+            <option>Korean</option><option>Russian</option><option>Turkish</option>
+            <option>Dutch</option><option>Hindi</option><option>Indonesian</option>
+            <option>Urdu</option><option>Persian</option><option>Swahili</option>
+          </select>
+        </label>
+        <button class="swap-btn" id="swapBtn" title="Swap languages" aria-label="Swap languages">⇄</button>
+        <label class="language-select target-select">
+          <span class="sr-only">Target language</span>
+          <select id="targetLanguage">
+            <option>English</option><option>French</option><option>Arabic</option>
+            <option>Spanish</option><option>German</option><option>Italian</option>
+            <option>Portuguese</option><option>Chinese</option><option>Japanese</option>
+            <option>Korean</option><option>Russian</option><option>Turkish</option>
+            <option>Dutch</option><option>Hindi</option><option>Indonesian</option>
+            <option>Urdu</option><option>Persian</option><option>Swahili</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="panels">
+        <section class="panel">
+          <textarea id="sourceText" maxlength="12000" placeholder="Enter text to translate…" spellcheck="true"></textarea>
+          <div class="panel-footer">
+            <span id="charCount">0 / 12,000</span>
+            <button class="text-btn" id="clearBtn">Clear</button>
+          </div>
+        </section>
+        <section class="panel result-panel">
+          <div id="result" class="result-text placeholder">Your translation will appear here…</div>
+          <div class="panel-footer">
+            <span id="resultInfo">AI translation</span>
+            <button class="text-btn" id="copyBtn" disabled>Copy translation</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="action-row">
+        <span class="privacy-note"><span class="lock">▣</span> Nothing is stored in an app history</span>
+        <button class="translate-btn" id="translateBtn"><span>Translate</span><span aria-hidden="true">→</span></button>
+      </div>
+      <div id="errorBox" class="error-box" role="alert" hidden></div>
+    </section>
+
+    <footer><span>Powered by Ollama + Qwen3</span><span>Runs on your device</span></footer>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
